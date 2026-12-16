@@ -1,6 +1,6 @@
 # Privacy policy
 
-Last updated: 16 December 2026 (version 0.9.0).
+Last updated: 16 December 2026 (version 0.9.1).
 
 ## The apps
 - Your glucose and pump data go from Medtronic CareLink straight to your own device.
@@ -8,7 +8,7 @@ Last updated: 16 December 2026 (version 0.9.0).
 - History, notes, the meal journal and logs are kept locally on your device. Logs mask passwords, tokens and e-mail addresses.
 - The Windows program asks GitHub once a day whether there is a newer release. It sends none of your data; you can turn this off.
 - No advertising and no analytics.
-- Unless you switch on the AI consultation or send app feedback, Anomaly Labs receives none of your data.
+- Unless you switch on the AI consultation or shared family markers, or send app feedback, Anomaly Labs receives none of your data.
 
 ## The AI consultation service (phone, optional)
 It is off until you switch it on and accept the terms in the app. An access code is then created automatically for the followed account.
@@ -16,7 +16,7 @@ It is off until you switch it on and accept the terms in the app. An access code
 When you ask a question, the app sends to our server:
 - glucose readings, insulin doses, entered carbohydrates and events (activity, infection, fast sugar, reservoir change, pump alarm "insulin flow blocked") from up to the last 30 days,
 - the meal description or question you typed, your earlier notes and meal advice saved on the phone, and the settings you filled in for the consultation,
-- a one-way hash of the followed patient's CareLink account name, so that one code serves one family; the account name itself is never sent,
+- a one-way hash made from the followed patient's CareLink account name and pump number, so that one code serves one family; the account name and the pump number themselves are never sent,
 - a public key generated on your device, used to sign requests.
 
 No names, passwords or device serial numbers are sent. Please do not type names into questions. The answer is produced with an AI model provided by Anthropic, which receives a summary of the data above and your text.
@@ -27,8 +27,11 @@ No names, passwords or device serial numbers are sent. Please do not type names 
 - The server keeps counters of questions per access code and per day to enforce limits.
 - Health data is processed only with your consent; for a child, the consent of a parent or guardian is required. You can switch the service off at any time in Options → AI.
 
+## Shared family markers (phone, optional)
+Off until you switch it on in Options → General, separately on each phone. Fast sugar, activity and illness markers, meals with the advice you received and your notes are then sent to our server so that the other phones following the same patient can download them. Each phone downloads an entry once and keeps it locally. On the server the entries are stored encrypted and deleted after 24 hours at the latest. Requests carry the same account hash, access code and device key as the AI consultation.
+
 ## App feedback (optional)
-What you write under "App feedback" is sent to our server together with the app version and language, stored encrypted and read by the author. Do not include names or glucose results.
+What you write under "App feedback" is sent to our server together with the app version and language, stored encrypted, read by the author and deleted after 180 days. Do not include names or glucose results.
 
 ## Contact
 Open an issue in this repository or write to the address given in the README.

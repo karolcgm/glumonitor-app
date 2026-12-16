@@ -2,7 +2,9 @@
 
 > **Anomaly Labs: software for people. Simple, capable, fast.**
 
-**New in 0.9.0: AI consultation is here.** The phone app analyses your glucose data and helps with food decisions: what to enter in the pump, when to eat and why. It runs as an online service that we improve almost every day, so it is worth checking for a new version often. Analysis only, not medical advice.
+**Versions 0.9.0 and older are deprecated: please install 0.9.1** (uninstall the old phone and watch apps first, see the release notes).
+
+**AI consultation is here.** The phone app analyses your glucose data and helps with food decisions: what to enter in the pump, when to eat and why. It runs as an online service that we improve almost every day, so it is worth checking for a new version often. Analysis only, not medical advice.
 
 📬 **Ideas and praise are very welcome:** [piotr.peszkoo@gmail.com](mailto:piotr.peszkoo@gmail.com) 😄
 
@@ -62,6 +64,7 @@ All files in one place: **[Releases](https://github.com/karolcgm/glumonitor-app/
 - **On the chart:** a solid strip at the top (purple for infection, blue for activity, split in half where they overlap), a light tint over the whole period and a large faint icon.
 - **Infusion set change:** noticed when the insulin in the reservoir suddenly goes up.
 - **Widget:** shows the illness and activity icons while they are on.
+- **Shared family markers** (optional): what one phone marks or asks appears on the family's other phones; the server keeps it for 24 hours at most.
 
 ### AI consultation (phone)
 
@@ -225,7 +228,7 @@ Tested on one follower account with a pump running the SmartGuard algorithm. Oth
 
 ## Privacy
 
-Data goes directly between your device and Medtronic's servers. The only exceptions are features you switch on yourself: the AI consultation and app feedback send data to the Anomaly Labs server as described in the privacy policy. No advertising, no analytics. Full text: [privacy policy](PRIVACY.md). Please **do not paste tokens or glucose readings** into issues.
+Data goes directly between your device and Medtronic's servers. The only exceptions are features you switch on yourself: the AI consultation, shared family markers and app feedback send data to the Anomaly Labs server as described in the privacy policy. No advertising, no analytics. Full text: [privacy policy](PRIVACY.md). Please **do not paste tokens or glucose readings** into issues.
 
 ## Important disclaimers
 

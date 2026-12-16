@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.9.1]
+**Versions 0.9.0 and older are deprecated.** This release is signed with a new release key, so the phone and watch apps cannot be installed over an older version: uninstall the old app first (local history and notes on that device are lost), then install 0.9.1. The AI consultation no longer works in 0.9.0.
+### Security
+- Phone and watch apps are now closed release builds signed with the Glumonitor release key (no debug access to app data).
+- The family access code is tied to the patient's pump as seen by a logged-in Care Partner; knowing the account name is no longer enough to obtain it. Requests are signed together with their address and code.
+- App feedback is deleted from the server after 180 days.
+### Added
+- **Phone: shared family markers** (Options → General, off by default): fast sugar, activity, illness, meals with advice and notes entered on one phone appear on the family's other phones. The server keeps them encrypted for 24 hours at most; any phone in the family can add entries.
+- **Phone: widget** shows the illness and activity icons while they are on; a counter of AI questions left today.
+- New app icon.
+### Fixed
+- The Windows installer wizard explains what to do when the device has an older version with a different signature.
+### Known issue
+- After updating the phone app, open it once: on some phones monitoring does not resume until the app is opened.
+
 ## [0.9.0]
 ### Added
 - **Phone: AI consultation as an online service.** Meal advice (grams to enter in the pump, when to eat, what to expect), analysis of a day, a week or a month, and follow-up questions. Switch it on in Options → AI; an access code is created automatically, one per followed account. Free test version with a daily limit of questions, shown in the app. It never gives insulin units and never changes pump settings. The engine runs on our server and is improved almost every day, so check for new versions often.
