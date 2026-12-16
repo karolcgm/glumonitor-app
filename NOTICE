@@ -1,0 +1,18 @@
+Glumonitor
+Copyright 2026 Piotr Peszko / Anomaly Labs
+
+Created by Anomaly Labs · Piotr Peszko
+Official repository: https://github.com/karolcgm/glumonitor-app
+
+This product is unofficial and is not affiliated with, endorsed by or sponsored by Medtronic.
+It is not a medical device and must not be used for treatment decisions.
+
+License
+-------
+Free to use, all rights reserved (see LICENSE). Source code is not published.
+
+Third-party components
+----------------------
+The Windows installer wizard bundles "adb" (Android Debug Bridge) from the Android SDK
+Platform-Tools, Copyright The Android Open Source Project, licensed under the Apache License 2.0
+(see adb/NOTICE.txt next to the program). It is not part of this repository.
