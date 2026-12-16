@@ -225,7 +225,7 @@ Tested on one follower account with a pump running the SmartGuard algorithm. Oth
 
 ## Privacy
 
-Data goes directly between your device and Medtronic's servers. No advertising, no analytics. Full text: [privacy policy](PRIVACY.md). Please **do not paste tokens or glucose readings** into issues.
+Data goes directly between your device and Medtronic's servers. The only exceptions are features you switch on yourself: the AI consultation and app feedback send data to the Anomaly Labs server as described in the privacy policy. No advertising, no analytics. Full text: [privacy policy](PRIVACY.md). Please **do not paste tokens or glucose readings** into issues.
 
 ## Important disclaimers
 
