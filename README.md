@@ -2,7 +2,7 @@
 
 > **Anomaly Labs: software for people. Simple, capable, fast.**
 
-**Versions 0.9.0 and older are deprecated: please install 0.9.1** (uninstall the old phone and watch apps first, see the release notes).
+**Versions 0.9.0 and older are deprecated: please install the latest release** (uninstall the old phone and watch apps first, see the release notes).
 
 **AI consultation is here.** The phone app analyses your glucose data and helps with food decisions: what to enter in the pump, when to eat and why. It runs as an online service that we improve almost every day, so it is worth checking for a new version often. Analysis only, not medical advice.
 
