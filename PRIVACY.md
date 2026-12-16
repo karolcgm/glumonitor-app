@@ -1,25 +1,34 @@
 # Privacy policy
 
-Last updated: 16 December 2026.
+Last updated: 16 December 2026 (version 0.9.0).
 
-## The downloadable apps today
-- Your glucose and pump data go from Medtronic CareLink straight to your own device. Anomaly Labs receives none of it.
+## The apps
+- Your glucose and pump data go from Medtronic CareLink straight to your own device.
 - You sign in on Medtronic's page. Session tokens stay on your device. The optional automatic sign-in on Windows stores your login encrypted by Windows, on that computer only.
-- History and logs are kept locally on your device. Logs mask passwords, tokens and e-mail addresses.
+- History, notes, the meal journal and logs are kept locally on your device. Logs mask passwords, tokens and e-mail addresses.
 - The Windows program asks GitHub once a day whether there is a newer release. It sends none of your data; you can turn this off.
 - No advertising and no analytics.
+- Unless you switch on the AI consultation or send app feedback, Anomaly Labs receives none of your data.
 
-## The AI consultation service (in preparation, not in the current download)
-It is off until you switch it on and enter an access code. When you ask a question, the app sends to our server:
-- glucose readings, insulin doses, entered carbohydrates and events (activity, infection, fast sugar),
-- the meal description or question you typed, and the settings you filled in for the consultation,
-- a one-way hash of the followed patient's CareLink account name, so that one code serves one family.
+## The AI consultation service (phone, optional)
+It is off until you switch it on and accept the terms in the app. An access code is then created automatically for the followed account.
 
-No names, passwords or device serial numbers are sent. Please do not type names into questions. The answer is produced with an AI model provided by Anthropic.
+When you ask a question, the app sends to our server:
+- glucose readings, insulin doses, entered carbohydrates and events (activity, infection, fast sugar, reservoir change, pump alarm "insulin flow blocked") from up to the last 30 days,
+- the meal description or question you typed, your earlier notes and meal advice saved on the phone, and the settings you filled in for the consultation,
+- a one-way hash of the followed patient's CareLink account name, so that one code serves one family; the account name itself is never sent,
+- a public key generated on your device, used to sign requests.
 
-- A conversation is kept for up to 15 minutes so that you can ask follow-up questions, then deleted.
-- Only if you agree to help improve the engine, the conversation is kept for 24 hours, without a link to your code, where the author may read it. After that it is deleted automatically. You can withdraw it earlier in the app.
-- Health data is processed only with your consent; for a child, the consent of a parent or guardian is required.
+No names, passwords or device serial numbers are sent. Please do not type names into questions. The answer is produced with an AI model provided by Anthropic, which receives a summary of the data above and your text.
+
+- Raw readings and doses are used only to prepare the answer and are not stored on the server.
+- The conversation (the summary sent to the model, your text and the answers) is kept encrypted for up to 15 minutes so that you can ask follow-up questions, then deleted.
+- Only if you agree in the app to help improve the engine, the conversation is kept encrypted for 24 hours, where the author may read it. It is tied only to your anonymous access code, so that you can withdraw it. After 24 hours it is deleted automatically. In return the daily limit of questions is doubled.
+- The server keeps counters of questions per access code and per day to enforce limits.
+- Health data is processed only with your consent; for a child, the consent of a parent or guardian is required. You can switch the service off at any time in Options → AI.
+
+## App feedback (optional)
+What you write under "App feedback" is sent to our server together with the app version and language, stored encrypted and read by the author. Do not include names or glucose results.
 
 ## Contact
 Open an issue in this repository or write to the address given in the README.

@@ -2,7 +2,7 @@
 
 > **Anomaly Labs: software for people. Simple, capable, fast.**
 
-**AI consultation (in preparation).** It will help analyse your glucose data and make food decisions. Analysis only, not medical advice.
+**New in 0.9.0: AI consultation is here.** The phone app analyses your glucose data and helps with food decisions: what to enter in the pump, when to eat and why. It runs as an online service that we improve almost every day, so it is worth checking for a new version often. Analysis only, not medical advice.
 
 📬 **Ideas and praise are very welcome:** [piotr.peszkoo@gmail.com](mailto:piotr.peszkoo@gmail.com) 😄
 
@@ -49,18 +49,28 @@ All files in one place: **[Releases](https://github.com/karolcgm/glumonitor-app/
 </p>
 <p align="center"><sub>Widget and app follow the same colour zones as the PC. (Illustration with made-up values.)</sub></p>
 
-### Coming in 0.8.6: activity, infection and fast sugar
+### Activity, infection and fast sugar
 
 <p align="center">
   <img src="docs/img/phone-chart.png" alt="Phone main screen: glucose chart with a purple infection strip and blue activity strip at the top, tinted background with large icons, and a fast-sugar marker" width="360">
 </p>
-<p align="center"><sub>Emulator screenshot with made-up values. These features are not in the current download yet.</sub></p>
+<p align="center"><sub>Emulator screenshot with made-up values.</sub></p>
 
 - **Fast sugar** (cube icon): one tap records one dose you set in Options, in WW (10 g of carbohydrate) or grams. Taps add up, a marker appears on the chart, and a long press removes the last one.
-- **Activity** (walking icon): switches itself off after 30 min, 1 h, 2 h or never, as you choose. Warns when glucose is low or falling while it is on.
+- **Activity** (walking icon): a tap means light activity such as a walk; hold it for 3 seconds for intense exercise (shown in red). Switches itself off after 30 min, 1 h, 2 h or never, as you choose. Warns when glucose is low or falling while it is on.
 - **Infection** (thermometer icon): stays on until you switch it off.
 - **On the chart:** a solid strip at the top (purple for infection, blue for activity, split in half where they overlap), a light tint over the whole period and a large faint icon.
 - **Infusion set change:** noticed when the insulin in the reservoir suddenly goes up.
+- **Widget:** shows the illness and activity icons while they are on.
+
+### AI consultation (phone)
+
+- **Meal advice:** say or type what you want to eat. You get the grams to enter in the pump, when to eat and what to expect.
+- **Analysis** of a day, a week or a month, in plain language, with follow-up questions. Describe what happened and the app answers that first.
+- **It learns your situation:** your notes and earlier meal advice are kept on the phone with the time, and later answers take them into account, together with what was entered in the pump and how glucose behaved.
+- **Simple to start:** switch it on in Options → AI and accept the terms. An access code is created automatically, one per followed account, shared by the family's phones.
+- **Test version, free, with a daily limit of questions** shown in the app. It never gives insulin units and never changes pump settings.
+- **Improving all the time:** the engine runs on our server, so answers get better without installing anything. New app features still need a new version, so check for updates often.
 
 ### On the watch
 
@@ -233,8 +243,9 @@ Data goes directly between your device and Medtronic's servers. No advertising, 
 | Android phone: reading, chart, widget, alarms | **Test version** |
 | Wear OS watch: data fields and watch faces | **Test version** |
 | GluFaceStudio (watch face designer) | In progress |
-| 0.8.6: activity, infection and fast sugar on the chart | In preparation |
-| AI consultation as an online service | In preparation |
+| Activity, infection and fast sugar on the chart | **Test version** |
+| AI consultation as an online service (phone) | **Test version, improved continuously** |
+| AI consultation in the Windows program | Planned |
 | More data sources (Nightscout, LibreLinkUp, Dexcom Share, xDrip+) | Planned |
 
 ## Feedback

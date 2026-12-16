@@ -1,9 +1,19 @@
 # Changelog
 
-## In preparation (0.8.6)
-- Activity, infection and fast sugar buttons, shown on the phone chart.
-- "Minutes ago" counted from the moment a new reading arrives; lock screen and AOD icons; watch alerts; restricted mode for a child's phone.
-- AI consultation as an online service with access codes.
+## [0.9.0]
+### Added
+- **Phone: AI consultation as an online service.** Meal advice (grams to enter in the pump, when to eat, what to expect), analysis of a day, a week or a month, and follow-up questions. Switch it on in Options → AI; an access code is created automatically, one per followed account. Free test version with a daily limit of questions, shown in the app. It never gives insulin units and never changes pump settings. The engine runs on our server and is improved almost every day, so check for new versions often.
+- **Phone: notes and meal journal.** Your descriptions and the meal advice you received are saved on the phone with the time (100 days) and used in later answers, together with what was entered in the pump and how glucose behaved.
+- **Phone: activity, infection and fast sugar buttons**, shown on the chart. A tap on activity means light activity (a walk); hold for 3 seconds for intense exercise, shown in red.
+- **Phone: widget** shows the illness and activity icons while they are on.
+- **Phone: "App feedback"** in the menu: what works, what gets in the way, what is missing.
+- **Phone: menu in groups** with help icons, theme icons next to the name, lock screen and AOD icons, watch alerts, restricted mode for a child's phone.
+- **Pump alarm "insulin flow blocked"** and infusion set changes are recognised and taken into account by the AI consultation.
+### Changed
+- "Minutes ago" is counted from the moment a new reading arrives.
+- The AI consultation no longer needs your own API key.
+### Fixed
+- **Windows: the login window no longer appears every few minutes while readings are still arriving.** It is shown only when the connection is really lost.
 
 ## [0.8.0]
 ### Fixed
