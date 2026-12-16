@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.9.2]
+### Added
+- **Phone: meal photos.** Take a picture of a meal or of a nutrition table (and, if asked, a second one showing the portion) and add a few words before sending.
+- **Phone: talking instead of typing.** Tap to talk, tap *Stop* to finish; up to 30 seconds with a progress bar, pauses no longer cut you off.
+### Changed
+- **Phone: one meal icon** opens a small meal window; the eating reminder is offered after *OK*.
+- Advice at low sugar now takes the last 15 minutes of the trend, active insulin and the meal timing into account.
+### Security
+- **End-to-end encryption** of everything the phone sends to the AI service and receives from it.
+
 ## [0.9.1]
 **Versions 0.9.0 and older are deprecated.** This release is signed with a new release key, so the phone and watch apps cannot be installed over an older version: uninstall the old app first (local history and notes on that device are lost), then install 0.9.1. The AI consultation no longer works in 0.9.0.
 ### Security

@@ -1,6 +1,6 @@
 # Privacy policy
 
-Last updated: 16 December 2026 (version 0.9.1).
+Last updated: 16 December 2026 (version 0.9.2).
 
 ## The apps
 - Your glucose and pump data go from Medtronic CareLink straight to your own device.
@@ -15,15 +15,17 @@ It is off until you switch it on and accept the terms in the app. An access code
 
 When you ask a question, the app sends to our server:
 - glucose readings, insulin doses, entered carbohydrates and events (activity, infection, fast sugar, reservoir change, pump alarm "insulin flow blocked") from up to the last 30 days,
-- the meal description or question you typed, your earlier notes and meal advice saved on the phone, and the settings you filled in for the consultation,
+- the meal description or question you typed or dictated, and up to two photos you choose to attach (of the meal or a nutrition table), your earlier notes and meal advice saved on the phone, and the settings you filled in for the consultation,
 - a one-way hash made from the followed patient's CareLink account name and pump number, so that one code serves one family; the account name and the pump number themselves are never sent,
 - a public key generated on your device, used to sign requests.
 
-No names, passwords or device serial numbers are sent. Please do not type names into questions. The answer is produced with an AI model provided by Anthropic, which receives a summary of the data above and your text.
+No names, passwords or device serial numbers are sent. Please do not type or say names, and keep faces and documents out of photos. Requests and answers are encrypted end to end between the app and our server.
+
+Photos are passed to the AI model to prepare the answer and are not stored on the server. The microphone is used only while you dictate: speech is turned into text by the speech recognition service of your phone (on most phones Google's, which may process the audio online under its own privacy policy). Our server receives only the text. The answer is produced with an AI model provided by Anthropic, which receives a summary of the data above and your text.
 
 - Raw readings and doses are used only to prepare the answer and are not stored on the server.
 - The conversation (the summary sent to the model, your text and the answers) is kept encrypted for up to 15 minutes so that you can ask follow-up questions, then deleted.
-- Only if you agree in the app to help improve the engine, the conversation is kept encrypted for 24 hours, where the author may read it. It is tied only to your anonymous access code, so that you can withdraw it. After 24 hours it is deleted automatically. In return the daily limit of questions is doubled.
+- Only if you agree in the app to help improve the engine, the conversation is kept encrypted for 24 hours, so that it can be used to improve the engine (the administration panel does not display its content). It is tied only to your anonymous access code, so that you can withdraw it. After 24 hours it is deleted automatically. In return the daily limit of questions is doubled.
 - The server keeps counters of questions per access code and per day to enforce limits.
 - Health data is processed only with your consent; for a child, the consent of a parent or guardian is required. You can switch the service off at any time in Options → AI.
 
