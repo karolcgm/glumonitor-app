@@ -1,5 +1,22 @@
 # Changelog
 
+Format after [Keep a Changelog](https://keepachangelog.com/). Versions refer to the Windows app (`desktop/`).
+
+## [0.9.3]
+### Fixed (important for alarms)
+- **A glucose value below the sensor range was silently dropped.** CareLink sends it without a number, so the apps kept showing the last value and no low alarm fired. It is now shown as **<40** and raises the urgent low alarm (phone and Windows).
+- **Data that stops right after a low or a fast fall** keeps the urgent low alarm for up to an hour, even if the "no data" alarm is switched off (phone).
+- Pump values of -1 ("no data") are no longer shown as units or battery percent.
+### Changed
+- **Two missed readings:** the last value is struck through and labelled "no reading" (phone, widget, notification, watch, Windows).
+- **Meal timing** now uses a 15-minute glucose forecast: eat and dose at once when a low is near, otherwise wait as usual.
+### Added
+- **Phone: meal card** with grams, carbs/protein/fat, glycemic index, a change to confirm and another suggestion on request; food allergies, coeliac and other conditions, favourite foods.
+- **Phone: history screen** to browse and compare saved days.
+- **Phone: steps** as five-minute bars under the chart, shared with the family (needs the physical activity permission).
+- **Shared family markers** now also carry fast sugar entries, their clearing, and the meals the child eats.
+- **Phone: setup wizard** on first run, app reset, age, weight and height for the patient.
+
 ## [0.9.2]
 ### Added
 - **Phone: meal photos.** Take a picture of a meal or of a nutrition table (and, if asked, a second one showing the portion) and add a few words before sending.
@@ -10,35 +27,26 @@
 ### Security
 - **End-to-end encryption** of everything the phone sends to the AI service and receives from it.
 
-## [0.9.1]
-**Versions 0.9.0 and older are deprecated.** This release is signed with a new release key, so the phone and watch apps cannot be installed over an older version: uninstall the old app first (local history and notes on that device are lost), then install 0.9.1. The AI consultation no longer works in 0.9.0.
-### Security
-- Phone and watch apps are now closed release builds signed with the Glumonitor release key (no debug access to app data).
-- The family access code is tied to the patient's pump as seen by a logged-in Care Partner; knowing the account name is no longer enough to obtain it. Requests are signed together with their address and code.
-- App feedback is deleted from the server after 180 days.
-### Added
-- **Phone: shared family markers** (Options → General, off by default): fast sugar, activity, illness, meals with advice and notes entered on one phone appear on the family's other phones. The server keeps them encrypted for 24 hours at most; any phone in the family can add entries.
-- **Phone: widget** shows the illness and activity icons while they are on; a counter of AI questions left today.
-- New app icon.
-### Fixed
-- The Windows installer wizard explains what to do when the device has an older version with a different signature.
-### Known issue
-- After updating the phone app, open it once: on some phones monitoring does not resume until the app is opened.
-
-## [0.9.0]
-### Added
-- **Phone: AI consultation as an online service.** Meal advice (grams to enter in the pump, when to eat, what to expect), analysis of a day, a week or a month, and follow-up questions. Switch it on in Options → AI; an access code is created automatically, one per followed account. Free test version with a daily limit of questions, shown in the app. It never gives insulin units and never changes pump settings. The engine runs on our server and is improved almost every day, so check for new versions often.
-- **Phone: notes and meal journal.** Your descriptions and the meal advice you received are saved on the phone with the time (100 days) and used in later answers, together with what was entered in the pump and how glucose behaved.
-- **Phone: activity, infection and fast sugar buttons**, shown on the chart. A tap on activity means light activity (a walk); hold for 3 seconds for intense exercise, shown in red.
-- **Phone: widget** shows the illness and activity icons while they are on.
-- **Phone: "App feedback"** in the menu: what works, what gets in the way, what is missing.
-- **Phone: menu in groups** with help icons, theme icons next to the name, lock screen and AOD icons, watch alerts, restricted mode for a child's phone.
-- **Pump alarm "insulin flow blocked"** and infusion set changes are recognised and taken into account by the AI consultation.
+## [0.8.5]
 ### Changed
-- "Minutes ago" is counted from the moment a new reading arrives.
-- The AI consultation no longer needs your own API key.
-### Fixed
-- **Windows: the login window no longer appears every few minutes while readings are still arriving.** It is shown only when the connection is really lost.
+- **The "minutes ago" counter** (Windows, phone, widget, notification, watch) now counts from the moment a new reading arrived and resets to 0 on every update, instead of counting from the sensor time. Readings come every 5 minutes but reach CareLink a few minutes late, so the old counter ran 3-8 minutes even when everything was fine. Now 0-5 minutes is normal and 8 or more really means that a reading is late. A reading that arrives more than 7 minutes late shows its true age. Alarm timing ("no data") is unchanged.
+### Added
+- **Phone: AI consultation (preliminary, under active development).** Menu → *AI consultation*, or the fork-and-wave icon in the top bar. It analyses your glucose data and helps improve it: it estimates the calories and the carbohydrates of a meal (the grams to enter in the pump), suggests when to eat relative to the bolus, and points out patterns and likely causes of highs and lows. It is the app's own "intelligent engine": fixed rules (thresholds, safety floors) work together with the part that understands what you ate and explains it in plain words. For now the language part works through the API of **Claude (Anthropic)** or **ChatGPT (OpenAI)**, your choice, with your own API key (stored encrypted on the phone and never written to logs); it is off until you add a key and accept the consent screen. **Phone only for now**: the Windows program does not have the AI consultation yet.
+  - **Meal advice by voice or text:** tap the icon, say what you are about to eat, and get the carbs to enter in the pump (grams and exchange units), a timing suggestion (eat now, wait N minutes, correct first) and a one-line reason.
+  - **Timing rules:** built from sugar level, trend, active insulin and the insulin type (Fiasp and Lyumjev act faster than NovoRapid, Humalog or Apidra). Low glucose is always a hard rule. A high that does not move despite active insulin is treated as a sign of a bad infusion site or insulin.
+  - **Eating reminder:** when the advice is "wait until about 170", the phone notifies you when glucose gets there, when the time is up, or when it is not falling and waiting no longer makes sense.
+  - **Analysis of 1, 7, 14 or 30 days** (quick or deep): patterns by hour, meals with what followed, corrections share, suspected infusion-site problems, rises without a logged meal. All numbers are computed in the app; the AI only explains them.
+  - **Patient notes and "today" chips:** a private text field (kept only on the phone) where the caregiver describes how this particular patient behaves, plus quick switches for illness, fever, an old infusion site, heat, stress. They are sent with each question and take priority over the general rules.
+  - **A conversation, not a one-shot:** follow-up questions and corrections in the same thread.
+  - **Privacy and safety:** no name, account or device ids are sent; every answer ends with a fixed disclaimer; the engine never gives insulin doses or pump settings.
+  - **This is a first, preliminary algorithm.** We are actively improving it: checking its advice against real glucose, pump and meal data and correcting it where it is wrong. Expect rough edges, and treat every suggestion as a suggestion.
+
+### Also added in this version
+- **Phone: lock screen and AOD icons**: a white glucose + arrow icon and a second one with the active insulin (menu → *Lock screen and AOD* has a tutorial with buttons to the right system settings). AOD support depends on the phone maker. Not yet verified on the AOD of the test phone.
+- **Phone: menu in sections** (Account, Data, Devices, Settings, Alarms).
+- **Phone widget**: strike-through glucose when data is missing or stale; content centred with larger side margins; resizable from one cell.
+- README: compatibility by phone and Android version, the extra steps, and the one-login-per-account limitation.
+- **Windows: "Bar" size** (tray menu → *Meter size* → *Bar*): a thin strip with a small counter (zone-coloured digits, arrow, age) on the same dark background as the pump strip; with the pump strip switched on, its items follow in the same line.
 
 ## [0.8.0]
 ### Fixed
@@ -50,6 +58,7 @@
 - **Phone: pump data as outline icons** (reservoir, active insulin, batteries, sensor) and the **home-screen widget shows** reservoir, active insulin, pump battery and sensor time (each can be switched off).
 - **Log viewers** on the phone and in Windows (view, filter, copy, save), and a diagnostic log of login and renewal.
 ### Changed
+- The source is now published under a *source-available, reference-only* licence (see `LICENSE`).
 
 ## [0.7.0]
 ### Changed
@@ -65,8 +74,8 @@
 - Step-by-step tutorial with screenshots, an animated highlight and a "finger", a warning that both devices must stay on, and automatic screen wake-ups.
 - **Color events** (Windows and phone): the meter changes color when a reading matches your own conditions (below / above a value, chosen trend arrows). By default: below 90 mg/dL with two arrows down (a possible sharp fall) turns it purple.
 - Three gentle alarm sounds: Gentle dawn, Soft droplets, Calm wave.
-- Android app and Wear OS app as test versions, including the persistent alarm (silenced by volume down, also on a locked phone).
-- GluFaceStudio: a watch-face designer with 10 ready designs and a live preview (work in progress; sending to the watch is not ready yet).
+- Android app (`mobile/`) and Wear OS app (`watch/`) as test versions, including the persistent alarm (silenced by volume down, also on a locked phone).
+- GluFaceStudio (`desktop/src/GluFaceStudio/`): a watch-face designer with 10 ready designs and a live preview (work in progress; sending to the watch is not ready yet).
 ### Removed
 - The infusion set change reminder (the Windows tray item, settings and status-bar icon, and the phone screen and settings).
 
