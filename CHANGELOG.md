@@ -2,6 +2,14 @@
 
 Format after [Keep a Changelog](https://keepachangelog.com/). Versions refer to the Windows app (`desktop/`).
 
+## [0.9.4]
+### Fixed (important for alarms)
+- **Phone: an alarm could silence itself.** The alarm opened the app, and merely showing the app counted as acknowledging it, so the sound was cut after a moment and the alarm was snoozed. Now only you can silence it: *Silence*, tapping the notification, touching the app or volume down.
+- **Phone: the app could appear instead of the lock screen.** It no longer shows over the lock screen (the night mode you switch on yourself still does).
+### Changed
+- **Phone: the alarm no longer opens a full screen.** Sound, vibration and the notification stay; the screen may not light up by itself.
+- "No reading" now appears after 15 minutes, so a single late reading no longer strikes the value through (phone, watch, Windows).
+
 ## [0.9.3]
 ### Fixed (important for alarms)
 - **A glucose value below the sensor range was silently dropped.** CareLink sends it without a number, so the apps kept showing the last value and no low alarm fired. It is now shown as **<40** and raises the urgent low alarm (phone and Windows).

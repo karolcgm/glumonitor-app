@@ -1,6 +1,6 @@
 # Privacy policy
 
-Last updated: 18 December 2026 (version 0.9.3).
+Last updated: 24 December 2026 (version 0.9.4).
 
 ## The apps
 - Your glucose and pump data go from Medtronic CareLink straight to your own device.
